@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise 💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: "Trebuchet MS", sans-serif;
+    background: #f7dce5;
+    color: #5a2638;
+}
+
+/* PAGE */
+.page {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.98);
+
+    transition: 0.45s ease;
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(255,255,255,.8) 0 5px,
+            transparent 6px
+        ),
+        radial-gradient(
+            circle at 85% 22%,
+            rgba(255,255,255,.6) 0 4px,
+            transparent 5px
+        ),
+        linear-gradient(135deg,#f9e6ec,#f5cedc);
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+/* PAPER */
+.paper {
+    width: min(92vw, 520px);
+    min-height: min(78vh, 650px);
+
+    padding: 48px 28px;
+
+    border-radius: 26px 20px 32px 18px;
+
+    background:
+        linear-gradient(
+            rgba(255,255,255,.82),
+            rgba(255,255,255,.82)
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 31px,
+            #e8ccd5 32px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 31px,
+            #e8ccd5 32px
+        );
+
+    box-shadow: 0 20px 60px rgba(105,42,64,.18);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* TAPE */
+.tape {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+
+    transform: translateX(-50%) rotate(-2deg);
+
+    width: 110px;
+    height: 30px;
+
+    background: #f2b8c9aa;
+    border-radius: 4px;
+}
+
+/* TEXT */
+.heart {
+    font-size: 42px;
+    animation: float 2.5s ease-in-out infinite;
+}
+
+h1 {
+    font-family: Georgia, serif;
+
+    font-size: clamp(36px, 10vw, 62px);
+    line-height: 1.05;
+
+    margin: 18px 0 12px;
+
+    color: #8d3152;
+}
+
+h2 {
+    font-family: Georgia, serif;
+
+    font-size: clamp(30px, 8vw, 52px);
+
+    margin: 10px 0 18px;
+
+    color: #8d3152;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.5;
+
+    margin: 8px 0 26px;
+}
+
+/* BUTTONS */
+.buttons {
+    display: flex;
+    gap: 16px;
+
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+button {
+    border: 0;
+    cursor: pointer;
+
+    font: 700 17px inherit;
+
+    padding: 13px 28px;
+
+    border-radius: 999px;
+
+    color: white;
+    background: #c65378;
+
+    box-shadow: 0 8px 18px rgba(150,55,88,.22);
+
+    transition: transform .18s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+button.no {
+    background: #8f6a76;
+}
+
+.small {
+    font-size: 14px;
+    opacity: .7;
+    margin-top: 20px;
+}
+
+.stamp {
+    display: inline-block;
+
+    padding: 9px 18px;
+
+    border: 2px dashed #c65378;
+
+    border-radius: 12px;
+
+    transform: rotate(-3deg);
+
+    font-weight: 700;
+}
+
+.sparkle {
+    font-size: 28px;
+    letter-spacing: 8px;
+}
+
+/* FLOATING HEARTS */
+.floating {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+}
+
+.floating span {
+    position: absolute;
+
+    font-size: 22px;
+    opacity: .55;
+
+    animation: rise linear infinite;
+}
+
+.floating span:nth-child(1) {
+    left: 10%;
+    bottom: -30px;
+    animation-duration: 7s;
+}
+
+.floating span:nth-child(2) {
+    left: 28%;
+    bottom: -40px;
+    animation-duration: 9s;
+    animation-delay: 1s;
+}
+
+.floating span:nth-child(3) {
+    left: 58%;
+    bottom: -30px;
+    animation-duration: 8s;
+    animation-delay: 2s;
+}
+
+.floating span:nth-child(4) {
+    left: 82%;
+    bottom: -30px;
+    animation-duration: 10s;
+    animation-delay: 1.5s;
+}
+
+/* ANIMATIONS */
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-8px) rotate(3deg);
+    }
+}
+
+.shake {
+    animation: shake .45s ease;
+}
+
+@keyframes shake {
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS -->
+<div class="floating">
+    <span>♥</span>
+    <span>♡</span>
+    <span>♥</span>
+    <span>♡</span>
+</div>
+
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+
+    <div class="paper">
+
+        <div class="tape"></div>
+
+        <div class="heart">💌</div>
+
+        <div class="stamp">
+            A LITTLE SURPRISE
+        </div>
+
+        <h1>
+            I have something<br>
+            for you...
+        </h1>
+
+        <p>
+            But first, I need to know something. 👀
+        </p>
+
+        <div class="buttons">
+
+            <button onclick="yesFirst()">
+                YES 💗
+            </button>
+
+            <button class="no" onclick="noFirst()">
+                NO 😐
+            </button>
+
+        </div>
+
+        <div id="noMessage" class="small"></div>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+
+    <div class="paper">
+
+        <div class="sparkle">
+            ✨ 💕 ✨
+        </div>
+
+        <h2>
+            That's a good girl! 💗
+        </h2>
+
+        <p>
+            You knew you had to say yes. 😌
+            <br><br>
+            Now there's something waiting for you...
+        </p>
+
+        <button onclick="showPage(3)">
+            CLICK HERE 🎀
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+
+    <div class="paper">
+
+        <div class="heart">
+            🎂
+        </div>
+
+        <h2>
+            Happy Birthday BBG! 💕
+        </h2>
+
+        <p>
+            Today is all about you.
+            <br>
+            And yes... this is only the beginning. 👀
+        </p>
+
+        <button onclick="showPage(4)">
+            There's more 💌
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 4 -->
+<section class="page" id="page4">
+
+    <div class="paper">
+
+        <div class="heart">
+            💖
+        </div>
+
+        <h2>
+            Made just for you
+        </h2>
+
+        <p>
+            Next, we'll add your photos,
+            memories, messages, music
+            and all the cute interactions.
+        </p>
+
+        <div class="stamp">
+            TO BE CONTINUED ✨
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+function showPage(number) {
+
+    document
+        .querySelectorAll(".page")
+        .forEach(page => {
+            page.classList.remove("active");
+        });
+
+    document
+        .getElementById("page" + number)
+        .classList.add("active");
+}
+
+
+function noFirst() {
+
+    const message =
+        document.getElementById("noMessage");
+
+    message.textContent =
+        "HOW DARE YOU 😭💀 Try again.";
+
+    const paper =
+        document.querySelector("#page1 .paper");
+
+    paper.classList.remove("shake");
+
+    void paper.offsetWidth;
+
+    paper.classList.add("shake");
+}
+
+
+function yesFirst() {
+
+    showPage(2);
+
+}
+
+</script>
+
+</body>
+</html>
